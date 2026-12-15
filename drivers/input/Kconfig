@@ -1,0 +1,27 @@
+# Copyright (c) 2026 badjeff
+# SPDX-License-Identifier: MIT
+
+menuconfig INPUT_MICROCHIP_MAXTOUCH
+    bool "PlayStation 5 DualSense BDM-020 controller Microchip maXTouch trackpads"
+    default y
+    depends on GPIO
+    depends on I2C
+    depends on INPUT
+    depends on DT_HAS_MICROCHIP_MAXTOUCH_BDM_020_ENABLED
+    help
+      Enable driver for PlayStation 5 DualSense BDM-020 controller Microchip maXTouch trackpads
+
+config INPUT_MICROCHIP_MAXTOUCH_I2C_SCAN
+    bool "Log all I2C addresses that ACK during maXTouch init"
+    depends on INPUT_MICROCHIP_MAXTOUCH
+    help
+      Diagnostic only. Sweeps the bus once at init and logs every address
+      that acknowledges. Useful when a newly bought touchpad variant does
+      not answer at the datasheet address (e.g. 0x4B instead of 0x4A).
+
+config INPUT_MICROCHIP_MAXTOUCH_MEM_SCAN
+    bool "Log changed registers on each CHG edge"
+    depends on INPUT_MICROCHIP_MAXTOUCH
+    help
+      Diagnostic only. Diffs the full 0x0000..0x07FF register table against
+      the previous snapshot on every CHG edge and logs changed bytes.

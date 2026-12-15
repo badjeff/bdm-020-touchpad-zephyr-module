@@ -1,0 +1,64 @@
+description: |
+  Input driver for PlayStation 5 DualSense BDM-020 controller Microchip maxTouch touchpads
+
+include: ["i2c-device.yaml"]
+
+compatible: "microchip,maxtouch-bdm-020"
+
+properties:
+
+  chg-gpios:
+    type: phandle-array
+    description: CHG pin for the device
+    required: true
+
+  reset-gpios:
+    type: phandle-array
+    description: RESET pin for the device
+
+  swap-xy:
+    type: boolean
+
+  invert-x:
+    type: boolean
+
+  invert-y:
+    type: boolean
+
+  idle-acq-time-ms:
+    type: int
+    default: 32
+
+  active-acq-time-ms:
+    type: int
+    default: 10
+
+  active-to-idle-timeout-ms:
+    type: int
+    default: 50
+
+  charge-time:
+    type: int
+    default: 14
+    description: >-
+      T8 CHRGTIME. Defaults to the factory value (14). Lower values reduce
+      signal strength and therefore hover detection range.
+
+  gain:
+    type: int
+    default: 20
+    description: >-
+      T100 mutual-capacitance gain. Defaults to the factory value (20).
+      Lower values reduce sensitivity to hovering fingers.
+
+  touch-threshold:
+    type: int
+    default: 30
+    description: >-
+      T100 TCHTHR. Defaults to the factory value (30). Raise to reject weak
+      signals from hovering fingers.
+
+  touch-hysteresis:
+    type: int
+    default: 4
+    description: T100 TCHHYST. Defaults to the factory value (4).
