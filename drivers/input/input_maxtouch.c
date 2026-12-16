@@ -314,8 +314,11 @@ static int mxt_load_config(const struct device *dev,
          * (SCANEN|RPTEN|ENABLE already set). Overwriting those fields with
          * generic values stops touch detection, so write back the factory
          * config unchanged. */
-        LOG_DBG("T100 factory: ctrl=0x%02X numtch=%d gain=%d tchthr=%d tchhyst=%d", t100_conf.ctrl,
-                t100_conf.numtch, t100_conf.gain, t100_conf.tchthr, t100_conf.tchhyst);
+        LOG_DBG("T100 factory: ctrl=0x%02X numtch=%d gain=%d tchthr=%d tchhyst=%d "
+                "xrange=%d yrange=%d xsize=%d ysize=%d",
+                t100_conf.ctrl, t100_conf.numtch, t100_conf.gain, t100_conf.tchthr,
+                t100_conf.tchhyst, t100_conf.xrange, t100_conf.yrange, t100_conf.xsize,
+                t100_conf.ysize);
 
         t100_conf.gain = config->gain;
         t100_conf.tchthr = config->touch_threshold;
